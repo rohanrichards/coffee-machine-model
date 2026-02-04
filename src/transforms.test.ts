@@ -1,5 +1,5 @@
-import { grind, dose, tamp } from "./transforms"
-import { Beans, Grinder, Grounds, Portafilter } from "./types"
+import { grind, dose, tamp, extract } from "./transforms"
+import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water } from "./types"
 
 describe("grind", () => {
   it("transforms beans into grounds with grinder's size", () => {
@@ -43,6 +43,22 @@ describe("tamp", () => {
       grams: 18,
       grindSize: "fine",
       tamped: true,
+    })
+  })
+})
+
+describe("extract", () => {
+  it("pulls espresso from tamped puck", () => {
+    const puck: Puck = { kind: "puck", grams: 18, grindSize: "fine", tamped: true }
+    const machine: Machine = { boilerTempC: 93, brewPressureBar: 9, steamPressureBar: 1.5 }
+    const water: Water = { kind: "water", ml: 50, tempC: 93 }
+
+    const espresso = extract(machine, puck, water)
+
+    expect(espresso).toEqual({
+      kind: "espresso",
+      ml: 36,  // standard 2:1 ratio from 18g
+      crema: true,
     })
   })
 })

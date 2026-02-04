@@ -1,4 +1,4 @@
-import { Beans, Grinder, Grounds, Portafilter, Puck } from "./types"
+import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Espresso } from "./types"
 
 export const grind = (grinder: Grinder, beans: Beans): Grounds => ({
   kind: "grounds",
@@ -16,4 +16,10 @@ export const dose = (portafilter: Portafilter, grounds: Grounds): Puck => ({
 export const tamp = (puck: Puck): Puck => ({
   ...puck,
   tamped: true,
+})
+
+export const extract = (machine: Machine, puck: Puck, water: Water): Espresso => ({
+  kind: "espresso",
+  ml: puck.grams * 2,  // 2:1 ratio
+  crema: puck.tamped && machine.brewPressureBar >= 9,
 })
