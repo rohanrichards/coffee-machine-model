@@ -1,12 +1,35 @@
-// Coffee Machine - Functional TypeScript Model
-// A thought exercise: "if I wrote code when explaining how I make coffee"
+import { recipe } from "./recipe.js"
+import type { Grinder, Portafilter, Machine, Water, Milk } from "./types.js"
 
-import { Beans, Milk } from "./types"
+// Set up equipment
+const grinder: Grinder = { grindSize: "fine" }
+const portafilter: Portafilter = { capacity: 20 }
+const machine: Machine = { boilerTempC: 93, brewPressureBar: 9, steamPressureBar: 1.5 }
 
-// TODO: Add transformations and compose a drink
+// Resources
+const water: Water = { kind: "water", ml: 50, tempC: 93 }
+const oatMilk: Milk = { kind: "milk", ml: 150, fat: "oat" }
 
-const beans: Beans = { kind: "beans", grams: 18, roast: "medium" }
-const milk: Milk = { kind: "milk", ml: 150, fat: "oat" }
+// Make a latte
+const latte = recipe("oat latte")
+  .beans(18, "medium")
+  .grind(grinder)
+  .dose(portafilter)
+  .tamp()
+  .pull(machine, water)
+  .steam(machine, oatMilk, 0.3)
+  .combine()
+  .build()
 
-console.log("Starting with:", beans, milk)
-console.log("...transformations coming soon")
+console.log("Made:", latte)
+
+// Make a straight espresso
+const espresso = recipe("espresso")
+  .beans(18, "dark")
+  .grind(grinder)
+  .dose(portafilter)
+  .tamp()
+  .pull(machine, water)
+  .build()
+
+console.log("Made:", espresso)

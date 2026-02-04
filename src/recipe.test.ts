@@ -1,5 +1,5 @@
-import { recipe } from "./recipe"
-import { Grinder, Portafilter, Machine, Water, Milk } from "./types"
+import { recipe } from "./recipe.js"
+import type { Grinder, Portafilter, Machine, Water, Milk } from "./types.js"
 
 describe("Recipe builder", () => {
   it("builds a complete latte", () => {

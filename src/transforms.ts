@@ -1,4 +1,4 @@
-import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Espresso, Milk, SteamedMilk, Drink } from "./types"
+import type { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Espresso, Milk, SteamedMilk, Drink } from "./types.js"
 
 export const grind = (grinder: Grinder, beans: Beans): Grounds => ({
   kind: "grounds",

@@ -1,8 +1,8 @@
-import {
+import type {
   Beans, Grinder, Portafilter, Machine, Water, Milk,
   Grounds, Puck, Espresso, SteamedMilk, Drink,
-} from "./types"
-import { grind, dose, tamp, extract, steam, assemble } from "./transforms"
+} from "./types.js"
+import { grind, dose, tamp, extract, steam, assemble } from "./transforms.js"
 
 class Recipe {
   private name: string

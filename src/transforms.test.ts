@@ -1,5 +1,5 @@
-import { grind, dose, tamp, extract, steam, assemble } from "./transforms"
-import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Milk, Espresso, SteamedMilk } from "./types"
+import { grind, dose, tamp, extract, steam, assemble } from "./transforms.js"
+import type { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Milk, Espresso, SteamedMilk } from "./types.js"
 
 describe("grind", () => {
   it("transforms beans into grounds with grinder's size", () => {
