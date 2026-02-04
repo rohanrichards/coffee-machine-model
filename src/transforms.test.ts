@@ -1,5 +1,5 @@
-import { grind, dose, tamp, extract, steam } from "./transforms"
-import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Milk } from "./types"
+import { grind, dose, tamp, extract, steam, assemble } from "./transforms"
+import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Milk, Espresso, SteamedMilk } from "./types"
 
 describe("grind", () => {
   it("transforms beans into grounds with grinder's size", () => {
@@ -74,6 +74,35 @@ describe("steam", () => {
       kind: "steamed-milk",
       ml: 150,
       foamRatio: 0.3,
+    })
+  })
+})
+
+describe("assemble", () => {
+  it("creates drink with espresso and milk", () => {
+    const espresso: Espresso = { kind: "espresso", ml: 36, crema: true }
+    const milk: SteamedMilk = { kind: "steamed-milk", ml: 150, foamRatio: 0.3 }
+
+    const drink = assemble("latte", espresso, milk)
+
+    expect(drink).toEqual({
+      kind: "drink",
+      name: "latte",
+      espresso,
+      milk,
+    })
+  })
+
+  it("creates drink without milk (espresso shot)", () => {
+    const espresso: Espresso = { kind: "espresso", ml: 36, crema: true }
+
+    const drink = assemble("espresso", espresso)
+
+    expect(drink).toEqual({
+      kind: "drink",
+      name: "espresso",
+      espresso,
+      milk: undefined,
     })
   })
 })
