@@ -1,4 +1,4 @@
-import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Espresso } from "./types"
+import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Espresso, Milk, SteamedMilk } from "./types"
 
 export const grind = (grinder: Grinder, beans: Beans): Grounds => ({
   kind: "grounds",
@@ -22,4 +22,10 @@ export const extract = (machine: Machine, puck: Puck, water: Water): Espresso =>
   kind: "espresso",
   ml: puck.grams * 2,  // 2:1 ratio
   crema: puck.tamped && machine.brewPressureBar >= 9,
+})
+
+export const steam = (machine: Machine, milk: Milk, targetFoamRatio: number): SteamedMilk => ({
+  kind: "steamed-milk",
+  ml: milk.ml,
+  foamRatio: targetFoamRatio,
 })

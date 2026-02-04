@@ -1,5 +1,5 @@
-import { grind, dose, tamp, extract } from "./transforms"
-import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water } from "./types"
+import { grind, dose, tamp, extract, steam } from "./transforms"
+import { Beans, Grinder, Grounds, Portafilter, Puck, Machine, Water, Milk } from "./types"
 
 describe("grind", () => {
   it("transforms beans into grounds with grinder's size", () => {
@@ -59,6 +59,21 @@ describe("extract", () => {
       kind: "espresso",
       ml: 36,  // standard 2:1 ratio from 18g
       crema: true,
+    })
+  })
+})
+
+describe("steam", () => {
+  it("steams milk with target foam ratio", () => {
+    const machine: Machine = { boilerTempC: 93, brewPressureBar: 9, steamPressureBar: 1.5 }
+    const milk: Milk = { kind: "milk", ml: 150, fat: "oat" }
+
+    const steamed = steam(machine, milk, 0.3)
+
+    expect(steamed).toEqual({
+      kind: "steamed-milk",
+      ml: 150,
+      foamRatio: 0.3,
     })
   })
 })
