@@ -1,5 +1,5 @@
-import { grind } from "./transforms"
-import { Beans, Grinder } from "./types"
+import { grind, dose, tamp } from "./transforms"
+import { Beans, Grinder, Grounds, Portafilter } from "./types"
 
 describe("grind", () => {
   it("transforms beans into grounds with grinder's size", () => {
@@ -12,6 +12,37 @@ describe("grind", () => {
       kind: "grounds",
       grams: 18,
       grindSize: "fine",
+    })
+  })
+})
+
+describe("dose", () => {
+  it("loads grounds into portafilter as untamped puck", () => {
+    const grounds: Grounds = { kind: "grounds", grams: 18, grindSize: "fine" }
+    const portafilter: Portafilter = { capacity: 20 }
+
+    const puck = dose(portafilter, grounds)
+
+    expect(puck).toEqual({
+      kind: "puck",
+      grams: 18,
+      grindSize: "fine",
+      tamped: false,
+    })
+  })
+})
+
+describe("tamp", () => {
+  it("compresses puck and marks as tamped", () => {
+    const puck = { kind: "puck" as const, grams: 18, grindSize: "fine" as const, tamped: false }
+
+    const tamped = tamp(puck)
+
+    expect(tamped).toEqual({
+      kind: "puck",
+      grams: 18,
+      grindSize: "fine",
+      tamped: true,
     })
   })
 })
